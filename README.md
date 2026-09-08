@@ -10,16 +10,15 @@ Sin dependencias. Requiere Node 18 o superior.
 
 ## Instalación
 
-El paquete todavía no está en el registro público de npm. Hasta que lo esté, se instala
-directamente desde este repositorio — el `prepare` compila el TypeScript al instalarlo:
+```bash
+npm install @placapi/client
+```
+
+También se puede instalar directo desde GitHub (el `prepare` compila el TypeScript al
+instalarlo), útil para probar una rama antes de que salga al registro:
 
 ```bash
 npm install github:placapi/placapi-node
-```
-
-```bash
-# cuando esté publicado
-npm install @placapi/client
 ```
 
 ## Uso
@@ -33,7 +32,7 @@ const placapi = new PlacApi({ apiKey: process.env.PLACAPI_KEY! });
 const ficha = await placapi.consulta({
   placa: "ABC123",
   docType: "CC",
-  docNumber: "1010111935",
+  docNumber: "1020304050",
 });
 
 // Multas del SIMIT: solo necesita la placa
@@ -58,7 +57,7 @@ placa (`multas`, `avaluo`, `picoYPlaca`) son los que la fuente oficial expone as
 import { PlacApi, PlacApiError } from "@placapi/client";
 
 try {
-  await placapi.consulta({ placa: "ABC123", docType: "CC", docNumber: "1010111935" });
+  await placapi.consulta({ placa: "ABC123", docType: "CC", docNumber: "1020304050" });
 } catch (e) {
   if (e instanceof PlacApiError) {
     console.error(e.status, e.code, e.message);
