@@ -10,12 +10,7 @@ Sin dependencias. Requiere Node 18 o superior.
 
 ## Instalación
 
-```bash
-npm install @placapi/client
-```
-
-También se puede instalar directo desde GitHub (el `prepare` compila el TypeScript al
-instalarlo), útil para probar una rama antes de que salga al registro:
+Instala el cliente desde GitHub. El script `prepare` compila el TypeScript durante la instalación.
 
 ```bash
 npm install github:placapi/placapi-node
@@ -45,11 +40,13 @@ const pyp = await placapi.picoYPlaca({ placa: "ABC123" });
 La API key se genera en <https://placapi.com/integracion>. El registro trae una consulta de
 cortesía para probar sin comprar.
 
-### Por qué el RUNT pide el documento del propietario
+### Qué puedes consultar con la placa
 
-No es un capricho nuestro: el portal oficial exige placa **más** documento del titular como
-control de privacidad, y esta API respeta ese diseño. Los endpoints que sí funcionan solo con
-placa (`multas`, `avaluo`, `picoYPlaca`) son los que la fuente oficial expone así.
+La [ficha del RUNT](https://placapi.com/api-runt-colombia) de `consulta` y el
+[avalúo FASECOLDA](https://placapi.com/api-fasecolda-colombia) por placa requieren
+el documento del propietario. Si solo tienes la placa, puedes consultar multas con
+`multas` o pedir la [ficha sin documento](https://placapi.com/docs/consulta-placa)
+con `placapi.call("consulta-placa", { placa: "ABC123" })`.
 
 ## Manejo de errores
 
@@ -68,8 +65,8 @@ try {
 
 | Código | Qué significa | ¿Reintentar? | ¿Cobra? |
 |---|---|---|---|
-| `200` | Hay datos | — | Sí, 1 crédito (`consulta-full` cuesta 2) |
-| `404` | La fuente oficial no tiene ese registro | **No**, el resultado sería el mismo | 10 gratis al mes por tipo, después sí |
+| `200` | Hay datos | — | Depende del endpoint y la caché |
+| `404` | La fuente oficial no tiene ese registro | **No**, el resultado sería el mismo | Depende del endpoint |
 | `402` | Sin créditos | No, compra saldo | No |
 | `429` | Pasaste el límite de 1.000 por minuto | Sí, respetando `Retry-After` | No |
 | `502` | La fuente oficial falló (`source_error`) | **Sí**, suele pasar al segundo intento | **No** |
@@ -110,23 +107,32 @@ new PlacApi({
 ## Endpoints con método propio
 
 Vehículo (placa + documento): `consulta` · `consultaFull` · `vehiculoBasico` · `aptoTraspaso` ·
-`impuestos` · `perdidaTotal` · `garantiasRgm`
-Solo placa: `multas` · `avaluo` · `picoYPlaca`
+`impuestos` · `perdidaTotal` · `avaluo`
+
+Solo placa: `multas` · `picoYPlaca`
+
+Para consultar garantías con la placa sola, usa `placapi.call("garantias-rgm", { placa: "ABC123" })`.
+
 Persona: `licencia` · `comparendos`
 
-El catálogo completo son **35 endpoints** (antecedentes, RUES, SISBEN, RUAF, SECOP, rama
-judicial, cédula, licencias, Perú y México). Para cualquiera de ellos:
+El método `call` permite acceder al [catálogo público](https://placapi.com/docs).
+Por ejemplo, para [verificar una empresa por NIT](https://placapi.com/api-rues-colombia)
+puedes consultar cada registro por separado.
 
 ```ts
-await placapi.call("rues", { docType: "NIT", docNumber: "900123456" });
+const nit = "900123456"; // Ejemplo sin dígito de verificación
+await placapi.call("rues", { documento: nit });
+await placapi.call("estados-financieros", { nit });
+await placapi.call("secop", { documento: nit });
 ```
 
-Especificación OpenAPI: **[placapi-openapi](https://github.com/pipe0919/placapi-openapi)** ·
+Especificación OpenAPI: **[placapi-openapi](https://github.com/placapi/placapi-openapi)** ·
 <https://placapi.com/openapi.json>
 
 ## Precio
 
-1 crédito por consulta con datos. El crédito baja por volumen, los créditos **no vencen** y no
+La ficha con placa y documento cuesta 1 crédito, `consulta-full` cuesta 3 y `consulta-placa` cuesta 10.
+El crédito baja por volumen, los créditos **no vencen** y no
 hay mensualidad. Tarifas vigentes en <https://placapi.com/comprar>.
 
 ## Licencia
