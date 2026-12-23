@@ -131,7 +131,8 @@ Especificación OpenAPI: **[placapi-openapi](https://github.com/placapi/placapi-
 
 ## Precio
 
-La ficha con placa y documento cuesta 1 crédito, `consulta-full` cuesta 3 y `consulta-placa` cuesta 10.
+La ficha con placa y documento cuesta 1 crédito, `consulta-full` cuesta 4
+(3 si tu cuenta es anterior al 24 de diciembre de 2026) y `consulta-placa` cuesta 10.
 El crédito baja por volumen, los créditos **no vencen** y no
 hay mensualidad. Tarifas vigentes en <https://placapi.com/comprar>.
 
