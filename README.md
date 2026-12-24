@@ -104,6 +104,9 @@ new PlacApi({
 });
 ```
 
+Para probar sin gastar créditos, usa `baseUrl: "https://sandbox.placapi.com/api"` con tu misma API key: responde solo los
+[datos de prueba](https://placapi.com/docs/sandbox), uno por cada respuesta posible, y nunca cobra.
+
 ## Endpoints con método propio
 
 Vehículo (placa + documento): `consulta` · `consultaFull` · `vehiculoBasico` · `aptoTraspaso` ·
