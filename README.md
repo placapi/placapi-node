@@ -48,6 +48,25 @@ el documento del propietario. Si solo tienes la placa, puedes consultar multas c
 `multas` o pedir la [ficha sin documento](https://placapi.com/docs/consulta-placa)
 con `placapi.call("consulta-placa", { placa: "ABC123" })`.
 
+### Notificaciones rojas de INTERPOL en TypeScript
+
+Con la misma clave puedes probar el [endpoint por nombre](https://placapi.com/docs/notificaciones-internacionales)
+en el sandbox con datos ficticios.
+
+```ts
+const sandbox = new PlacApi({
+  apiKey: process.env.PLACAPI_KEY!,
+  baseUrl: "https://sandbox.placapi.com/api",
+});
+const aviso = await sandbox.call<{ data: { tieneNotificacion: boolean } }>(
+  "notificaciones-internacionales", { nombres: "JUAN", apellidos: "PEREZ GOMEZ" },
+);
+console.log(aviso.data.tieneNotificacion ? "Revisar coincidencias" : "Sin coincidencias públicas");
+```
+
+Si la llamada falla, mantén la revisión pendiente. La [guía de INTERPOL](https://placapi.com/api-interpol-colombia)
+explica cómo tratar homónimos y qué avisos cubre la consulta.
+
 ## Manejo de errores
 
 ```ts
